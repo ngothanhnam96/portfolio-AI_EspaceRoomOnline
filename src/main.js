@@ -11,6 +11,7 @@ import { clock } from "./core/text.js";
 import { initAnalytics, track } from "./ui/analytics.js";
 import { createAudio } from "./ui/audio.js";
 import { createCamera } from "./ui/camera.js";
+import { icon, labelled } from "./ui/icons.js";
 import { mapSVG } from "./ui/map.js";
 import { PAIR_COLORS, TYPE_LABEL, act, draftAnswer, newDraft, puzzleHTML, ready } from "./ui/puzzles.js";
 import { esc } from "./ui/rooms/kit.js";
@@ -82,7 +83,7 @@ function persistRun() {
 
 function renderHome() {
   const title = titleOf(progress, CITIES.length);
-  $("title-strip").innerHTML = `<span class="title-icon">${title.icon}</span><b>${esc(title.name)}</b>
+  $("title-strip").innerHTML = `<span class="title-icon">${icon("award", 16)}</span><b>${esc(title.name)}</b>
     <span class="dot">•</span><span>${totalStars(progress)}/${CITIES.length * 3} ★</span>
     <span class="dot">•</span><span>${progress.escapes} lần thoát</span>`;
 
@@ -109,7 +110,7 @@ function renderHome() {
   const savedCity = saved && cityById(saved.cityId);
   if (savedCity && saved.run?.status === "playing") {
     $("resume").hidden = false;
-    $("resume").innerHTML = `<span>⏳ Bạn đang dở phòng <b>${esc(savedCity.room)}</b> (${esc(savedCity.name)}) — ${solvedCount(saved.run)}/${savedCity.quests.length} câu đố.</span>
+    $("resume").innerHTML = `<span>Bạn đang dở phòng <b>${esc(savedCity.room)}</b> (${esc(savedCity.name)}) — ${solvedCount(saved.run)}/${savedCity.quests.length} câu đố</span>
       <button class="btn small primary" id="resume-btn">Chơi tiếp</button>`;
   } else {
     $("resume").hidden = true;
@@ -125,15 +126,15 @@ function openBrief(c) {
       <h2>${esc(c.room)}</h2>
       <p class="story">${esc(c.story)}</p>
       <div class="rules">
-        <span>🧩 ${c.quests.length} câu đố</span>
-        <span>⏳ ${Math.round(c.timeLimit / 60)} phút</span>
-        <span>💡 Gợi ý −${PENALTY.hint}s</span>
-        <span>✖ Sai −${PENALTY.wrong}s</span>
+        <span>${icon("puzzle", 16)}${c.quests.length} câu đố</span>
+        <span>${icon("hourglass", 16)}${Math.round(c.timeLimit / 60)} phút</span>
+        <span>${icon("bulb", 16)}Gợi ý −${PENALTY.hint}s</span>
+        <span>${icon("x", 16)}Sai −${PENALTY.wrong}s</span>
       </div>
       ${mine?.best ? `<p class="best">Kỷ lục của bạn: <b>${clock(mine.best)}</b> ${stars(mine.stars)}</p>` : ""}
       <div class="row">
         <button class="btn ghost" data-close>Để sau</button>
-        <button class="btn primary" data-enter="${c.id}" autofocus>🔑 Vào phòng</button>
+        <button class="btn primary" data-enter="${c.id}" autofocus>${labelled("key", "Vào phòng")}</button>
       </div>
     </div>`, "brief");
 }
@@ -188,7 +189,7 @@ function renderRoom() {
   }).join("");
   const readyNow = doorReady(run, city);
   $("door-btn").classList.toggle("ready", readyNow);
-  $("door-btn").textContent = readyNow ? "🚪 Mở cửa!" : `🔒 Cửa khóa (${solved}/${city.quests.length})`;
+  $("door-btn").innerHTML = readyNow ? labelled("door", "Mở cửa") : labelled("lock", `Cửa khóa (${solved}/${city.quests.length})`);
   updateClock();
 }
 
@@ -220,9 +221,9 @@ function pause() {
       <h2>Tạm dừng</h2>
       <p>Đồng hồ đã dừng. Còn <b>${clock(remaining(run, city, pausedAt))}</b>, đã giải ${solvedCount(run)}/${city.quests.length} câu đố.</p>
       <div class="col">
-        <button class="btn primary" data-resume autofocus>▶ Chơi tiếp</button>
-        <button class="btn" data-restart>↻ Chơi lại từ đầu</button>
-        <button class="btn ghost" data-home>🗺️ Về bản đồ (lưu tiến độ)</button>
+        <button class="btn primary" data-resume autofocus>${labelled("play", "Chơi tiếp")}</button>
+        <button class="btn" data-restart>${labelled("restart", "Chơi lại từ đầu")}</button>
+        <button class="btn ghost" data-home>${labelled("map", "Về bản đồ (lưu tiến độ)")}</button>
       </div>
     </div>`, "pause");
 }
@@ -286,7 +287,7 @@ function drawQuest() {
       <p class="feedback ${feedback?.kind ?? ""}" role="status">${feedback ? esc(feedback.text) : ""}</p>
       <footer class="quest-foot">
         <button class="btn ghost" data-close>Đóng</button>
-        <button class="btn hint" data-hint ${more ? "" : "disabled"}>💡 ${more ? `Gợi ý (−${PENALTY.hint}s)` : "Hết gợi ý"}</button>
+        <button class="btn hint" data-hint ${more ? "" : "disabled"}>${labelled("bulb", more ? `Gợi ý (−${PENALTY.hint}s)` : "Hết gợi ý")}</button>
         <button class="btn primary" data-submit ${ready(q, draft) ? "" : "disabled"}>Trả lời</button>
       </footer>
     </div>`;
@@ -316,14 +317,14 @@ function submitQuest() {
     renderRoom();
     openModal(solvedCard(solvedQuest, true), "solved");
     quest = null;
-    if (doorReady(run, city)) setTimeout(() => toast("🚪 Đủ chữ rồi! Hãy ra mở cửa."), 600);
+    if (doorReady(run, city)) setTimeout(() => toast("Đủ chữ rồi, hãy ra mở cửa"), 600);
     return;
   }
   audio.wrong();
   if (result.total) {
     feedback = { kind: "close", text: `Chưa đúng — ${result.right}/${result.total} ở đúng chỗ. (−${PENALTY.wrong}s)` };
   } else {
-    feedback = { kind: "wrong", text: `Chưa đúng rồi. Thử lại nhé! (−${PENALTY.wrong}s)` };
+    feedback = { kind: "wrong", text: `Chưa đúng rồi, thử lại nhé (−${PENALTY.wrong}s)` };
   }
   drawQuest();
   $("sheet").classList.remove("shake");
@@ -336,10 +337,10 @@ function solvedCard(q, fresh) {
   return `
     <div class="solved" style="--accent:${city.theme.accent}">
       <div class="reward-tile ${fresh ? "pop" : ""}">${q.reward}</div>
-      <p class="eyebrow">${fresh ? "Giải được rồi!" : "Đã giải"}</p>
+      <p class="eyebrow">${fresh ? "Giải được rồi" : "Đã giải"}</p>
       <h2>${esc(q.title)}</h2>
       <p class="reward-text">Bạn nhận được chữ <b>«${q.reward}»</b> cho ổ khóa.</p>
-      <div class="fact"><span>📜 Có thể bạn chưa biết</span><p>${esc(q.fact)}</p></div>
+      <div class="fact"><span>Có thể bạn chưa biết</span><p>${esc(q.fact)}</p></div>
       <div class="row"><button class="btn primary" data-close autofocus>Tiếp tục</button></div>
     </div>`;
 }
@@ -369,7 +370,7 @@ function showDoor() {
     const left = city.quests.length - solvedCount(run);
     openModal(`
       <div class="locked">
-        <div class="big-icon">🔒</div>
+        <div class="big-icon">${icon("lock", 40)}</div>
         <h2>Cửa vẫn khóa</h2>
         <p>Ổ khóa chữ có <b>${city.final.word.length}</b> ô. Bạn còn thiếu <b>${left}</b> chữ cái — hãy giải nốt ${left} câu đố trong phòng.</p>
         <div class="row"><button class="btn primary" data-close autofocus>Tìm tiếp</button></div>
@@ -398,7 +399,7 @@ function drawDoor(message = "") {
       <footer class="quest-foot">
         <button class="btn ghost" data-close>Đóng</button>
         <button class="btn" data-clear>Xếp lại</button>
-        <button class="btn primary" data-unlock ${tiles.slots.length === word.length ? "" : "disabled"}>🔑 Mở khóa</button>
+        <button class="btn primary" data-unlock ${tiles.slots.length === word.length ? "" : "disabled"}>${labelled("key", "Mở khóa")}</button>
       </footer>
     </div>`;
   openModal(html, "door");
@@ -472,20 +473,20 @@ function showResult(escaped, result, newBest) {
   openModal(`
     <div class="result ${escaped ? "win" : "lose"}" style="--accent:${city.theme.accent}">
       <p class="eyebrow">${esc(city.name)} · ${esc(city.room)}</p>
-      <h2>${escaped ? "Thoát thành công!" : "Hết giờ!"}</h2>
-      ${escaped ? `<div class="result-stars">${stars(result.stars)}</div>` : `<div class="big-icon">⌛</div>`}
-      <p class="story">${escaped ? esc(city.outro) : `Bạn đã giải ${result.solved}/${result.total} câu đố. Cánh cửa vẫn đóng im lìm… Thử lại nhé!`}</p>
+      <h2>${escaped ? "Thoát thành công" : "Hết giờ"}</h2>
+      ${escaped ? `<div class="result-stars">${stars(result.stars)}</div>` : `<div class="big-icon">${icon("hourglass", 40)}</div>`}
+      <p class="story">${escaped ? esc(city.outro) : `Bạn đã giải ${result.solved}/${result.total} câu đố. Cánh cửa vẫn đóng im lìm… Thử lại nhé.`}</p>
       <dl class="tally">
-        <dt>Thời gian</dt><dd>${clock(result.seconds)}${newBest ? ' <span class="badge-new">Kỷ lục!</span>' : ""}</dd>
+        <dt>Thời gian</dt><dd>${clock(result.seconds)}${newBest ? ' <span class="badge-new">Kỷ lục mới</span>' : ""}</dd>
         <dt>Câu đố đã giải</dt><dd>${result.solved}/${result.total}</dd>
         <dt>Gợi ý đã dùng</dt><dd>${result.hints}</dd>
         <dt>Lần trả lời sai</dt><dd>${result.wrong}</dd>
         <dt>Thời gian bị phạt</dt><dd>+${Math.round(result.penalty)}s</dd>
       </dl>
       <div class="row">
-        <button class="btn" data-restart>↻ Chơi lại</button>
-        ${escaped && next ? `<button class="btn primary" data-brief="${next.id}">✈️ Tới ${esc(next.name)}</button>` : ""}
-        <button class="btn ${escaped ? "ghost" : "primary"}" data-home>🗺️ Bản đồ</button>
+        <button class="btn" data-restart>${labelled("restart", "Chơi lại")}</button>
+        ${escaped && next ? `<button class="btn primary" data-brief="${next.id}">${labelled("next", `Tới ${esc(next.name)}`)}</button>` : ""}
+        <button class="btn ${escaped ? "ghost" : "primary"}" data-home>${labelled("map", "Bản đồ")}</button>
       </div>
     </div>`, "result");
 }
@@ -548,7 +549,7 @@ document.addEventListener("click", (event) => {
   const d = target.dataset;
 
   if (d.city && !target.closest(".room")) { audio.unlock(); const c = cityById(d.city); if (c) openBrief(c); return; }
-  if (d.soon) { audio.click(); toast(`🚧 ${target.getAttribute("aria-label")} — đang xây phòng!`); return; }
+  if (d.soon) { audio.click(); toast(`${target.getAttribute("aria-label")} — phòng đang được xây`); return; }
   if (d.enter) { enterRoom(cityById(d.enter)); return; }
   if (d.brief) { goHome(); openBrief(cityById(d.brief)); return; }
   if (d.quest && target.classList.contains("hot")) { openQuest(d.quest); return; }
@@ -632,7 +633,7 @@ $("resume").addEventListener("click", (event) => {
 $("sound-btn").addEventListener("click", () => {
   audio.set(!audio.state.on);
   $("sound-btn").setAttribute("aria-pressed", String(audio.state.on));
-  $("sound-btn").textContent = audio.state.on ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+  setSoundLabel();
   save("sound", audio.state.on);
 });
 document.addEventListener("visibilitychange", () => {
@@ -665,9 +666,16 @@ document.addEventListener("pointerout", (event) => {
 
 /* ------------------------------------------------------------------- start */
 
+function setSoundLabel() {
+  $("sound-btn").innerHTML = audio.state.on ? labelled("sound", "Âm thanh", 16) : labelled("mute", "Tắt tiếng", 16);
+}
+for (const el of document.querySelectorAll("[data-icon]")) {
+  const size = el.classList.contains("brand-key") ? 32 : el.classList.contains("chip") ? 16 : 18;
+  el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon, size));
+}
 audio.set(load("sound", true) !== false);
 $("sound-btn").setAttribute("aria-pressed", String(audio.state.on));
-if (!audio.state.on) $("sound-btn").textContent = "🔇 Tắt tiếng";
+setSoundLabel();
 renderHome();
 show("home");
 initAnalytics();

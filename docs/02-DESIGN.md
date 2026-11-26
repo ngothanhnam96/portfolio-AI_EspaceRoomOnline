@@ -134,8 +134,8 @@ degree. The map also shows:
   - The clock turns amber under 2 minutes and red with a ticking sound under 30 seconds.
 - **Helping the player along:**
   - "Soi đèn" highlights unsolved objects for 2.6 s.
-  - The door button pulses once every letter is collected.
-  - A toast says "Đủ chữ rồi!".
+  - The door button turns brass and reads "Mở cửa" once every letter is collected.
+  - A toast says "Đủ chữ rồi, hãy ra mở cửa".
 - **Accessibility:**
   - Full keyboard play: Tab and Enter, digits for number locks, letters and Backspace for the
     door, Esc to close.

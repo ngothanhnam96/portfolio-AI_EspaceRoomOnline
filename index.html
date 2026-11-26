@@ -14,7 +14,7 @@
   <main class="screen home" id="screen-home">
     <section class="home-left">
       <div class="brand">
-        <span class="brand-key" aria-hidden="true">🗝️</span>
+        <span class="brand-key" aria-hidden="true" data-icon="key"></span>
         <div>
           <p class="eyebrow">Escape Room · Giải đố</p>
           <h1>Mật Thất <em>Ba Miền</em></h1>
@@ -26,8 +26,8 @@
       <ol class="city-list" id="city-list"></ol>
       <p class="soon-note">Sắp ra mắt: Huế, Hội An, Đà Lạt, Hạ Long, Sa Pa, Cần Thơ…</p>
       <div class="home-actions">
-        <button class="chip" id="how-btn">❓ Cách chơi</button>
-        <button class="chip" id="sound-btn" aria-pressed="true">🔊 Âm thanh</button>
+        <button class="chip" id="how-btn" data-icon="help">Cách chơi</button>
+        <button class="chip" id="sound-btn" aria-pressed="true">Âm thanh</button>
       </div>
     </section>
     <section class="home-map tilt" data-tilt="6" aria-label="Bản đồ chọn thành phố">
@@ -39,27 +39,27 @@
   <!-- Room -->
   <main class="screen room" id="screen-room">
     <header class="room-bar">
-      <button class="icon-btn" id="leave-btn" title="Tạm dừng" aria-label="Tạm dừng">⏸</button>
+      <button class="icon-btn" id="leave-btn" title="Tạm dừng" aria-label="Tạm dừng" data-icon="pause"></button>
       <div class="room-title">
         <b id="room-city">Hà Nội</b>
         <span id="room-name">Căn Gác Phố Cổ</span>
       </div>
-      <div class="timer" id="timer" role="timer" aria-label="Thời gian còn lại"><span aria-hidden="true">⏳</span> <b id="timer-text">15:00</b></div>
-      <div class="progress-pill" id="progress-pill"><span aria-hidden="true">🧩</span> <b id="progress-text">0/5</b></div>
+      <div class="timer" id="timer" role="timer" aria-label="Thời gian còn lại"><span aria-hidden="true" data-icon="hourglass"></span><b id="timer-text">15:00</b></div>
+      <div class="progress-pill" id="progress-pill"><span aria-hidden="true" data-icon="puzzle"></span><b id="progress-text">0/5</b></div>
     </header>
     <div class="room-body">
       <div class="stage" id="stage"></div>
       <aside class="notebook" aria-label="Sổ tay">
         <div class="note-head">
-          <h2>📒 Sổ tay</h2>
-          <button class="chip small" id="torch-btn" title="Soi đèn: làm sáng các đồ vật còn bí ẩn">🔦 Soi đèn</button>
+          <h2>Sổ tay</h2>
+          <button class="chip small" id="torch-btn" title="Soi đèn: làm sáng các đồ vật còn bí ẩn" data-icon="torch">Soi đèn</button>
         </div>
         <ul class="clues" id="clues"></ul>
         <div class="letters-box">
           <p class="label">Chữ cái thu được</p>
           <div class="letters" id="letters"></div>
         </div>
-        <button class="btn primary door-btn" id="door-btn">🚪 Mở cửa</button>
+        <button class="btn primary door-btn" id="door-btn">Mở cửa</button>
       </aside>
     </div>
     <div class="confetti" id="confetti" aria-hidden="true"></div>

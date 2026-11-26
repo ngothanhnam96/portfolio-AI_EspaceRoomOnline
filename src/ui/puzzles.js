@@ -2,6 +2,7 @@
 // set up so far; act() turns a click into a new draft, puzzleHTML() draws it.
 // Kept free of DOM calls so it can be tested in Node.
 
+import { icon } from "./icons.js";
 import { scrambled } from "../core/text.js";
 import { esc } from "./rooms/kit.js";
 
@@ -139,9 +140,9 @@ export function puzzleHTML(quest, draft) {
     case "code":
       return `<div class="wheels" role="group" aria-label="Khóa số">${draft.digits.map((d, i) => `
         <div class="wheel">
-          <button class="wheel-btn" data-act="digit-up" data-i="${i}" aria-label="Tăng chữ số ${i + 1}">▲</button>
+          <button class="wheel-btn" data-act="digit-up" data-i="${i}" aria-label="Tăng chữ số ${i + 1}">${icon("up")}</button>
           <div class="wheel-face" aria-live="polite"><span class="ghost">${(d + 9) % 10}</span><b>${d}</b><span class="ghost">${(d + 1) % 10}</span></div>
-          <button class="wheel-btn" data-act="digit-down" data-i="${i}" aria-label="Giảm chữ số ${i + 1}">▼</button>
+          <button class="wheel-btn" data-act="digit-down" data-i="${i}" aria-label="Giảm chữ số ${i + 1}">${icon("down")}</button>
         </div>`).join("")}</div>
         <p class="small-note">Bấm ▲▼ hoặc gõ số trên bàn phím.</p>`;
 
@@ -150,8 +151,8 @@ export function puzzleHTML(quest, draft) {
       return `<p class="small-note">Trên cùng là xưa nhất.</p><ol class="order-list">${draft.keys.map((key, i) => `
         <li class="order-item"><span class="order-n">${i + 1}</span><span class="order-label">${esc(label(key))}</span>
           <span class="order-btns">
-            <button data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Đưa lên">▲</button>
-            <button data-act="down" data-i="${i}" ${i === draft.keys.length - 1 ? "disabled" : ""} aria-label="Đưa xuống">▼</button>
+            <button data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Đưa lên">${icon("up")}</button>
+            <button data-act="down" data-i="${i}" ${i === draft.keys.length - 1 ? "disabled" : ""} aria-label="Đưa xuống">${icon("down")}</button>
           </span></li>`).join("")}</ol>`;
     }
 
