@@ -88,6 +88,18 @@ Each room is one SVG in a 1600 × 900 box, built from strings:
 | Đà Nẵng | Night: golden Dragon Bridge over the Hàn, Sơn Trà ridge, coloured reflections | Hotel door 1013 with keypad and a do-not-disturb hanger, marble-mountain model, room-service cart |
 | TP. HCM | Sunset: Landmark 81, Bitexco with helipad, Saigon River, iron balcony railing | Gạch bông tiles, radio, cork board, phin coffee, red plastic stool, folding iron gate |
 
+## Winning a letter
+
+Solving a puzzle is the beat the whole game is built on, so it is not over when the card closes.
+
+- The card is held back from the room: the tick and the letter wait until it is out of the way,
+  so nothing important happens behind a modal.
+- The moment it closes, the object's green tick stamps down from twice its size and two rings of
+  light open out of it, a beat apart.
+- The letter leaves the card as a tile, arcs across the page and lands in its slot in the lock,
+  which flares and settles around it.
+- Reduced motion drops the flight and the rings; the tick and the letter simply appear.
+
 ## 2.5D depth
 
 `scene()` in `rooms/kit.js` turns a room's parts into four layers inside a 1600 × 900 box with

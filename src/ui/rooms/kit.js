@@ -26,7 +26,7 @@ export function hot(id, label, inner, [bx, by]) {
   return `<g class="hot" data-quest="${esc(id)}" tabindex="0" role="button" aria-label="${esc(label)}">`
     + `<title>${esc(label)}</title>${inner}`
     + `<g class="spark" transform="translate(${bx} ${by})"><path d="${STAR}"/></g>`
-    + `<g class="badge" transform="translate(${bx} ${by})"><circle r="21"/><path d="M-10 0 L-3 8 L11 -8"/></g>`
+    + `<g class="badge" transform="translate(${bx} ${by})"><circle class="halo" r="21"/><circle class="halo two" r="21"/><circle r="21"/><path d="M-10 0 L-3 8 L11 -8"/></g>`
     + "</g>";
 }
 

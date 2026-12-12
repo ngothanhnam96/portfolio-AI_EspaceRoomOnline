@@ -308,6 +308,21 @@ body:not([data-screen="home"]) .home { display: none !important; }
   animation: tilein 0.4s cubic-bezier(.2, 1.6, .4, 1);
 }
 @keyframes tilein { from { transform: scale(0) rotate(-20deg); } to { transform: none; } }
+/* a letter won arrives from the card it was won on, and the slot takes it */
+.letter.just { animation: slot-take 620ms cubic-bezier(.2, 1.5, .4, 1) both; box-shadow: 0 3px 0 #a07a3a, 0 0 0 0 rgba(255, 228, 160, 0.9); }
+@keyframes slot-take {
+  0% { transform: scale(1.5); box-shadow: 0 3px 0 #a07a3a, 0 0 28px 10px rgba(255, 228, 160, 0.8); }
+  60% { transform: scale(0.94); }
+  100% { transform: none; box-shadow: 0 3px 0 #a07a3a, 0 0 0 0 rgba(255, 228, 160, 0); }
+}
+.flyer {
+  position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 40px; border-radius: 8px; display: grid; place-items: center;
+  pointer-events: none; font-weight: 600; font-size: 1.15rem; color: #3a2508;
+  background: linear-gradient(180deg, #fff3d0, #e7c98a); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hot.just .badge, .hot.just .badge .halo, .letter.just { animation: none; }
+}
 
 .door-btn { margin-top: auto; }
 .door-btn.primary:not(.ready) { background: rgba(255, 255, 255, 0.06); border-color: var(--line); color: var(--muted); box-shadow: none; }
@@ -320,6 +335,13 @@ body:not([data-screen="home"]) .home { display: none !important; }
 .hot.solved .badge { display: block; }
 .hot.solved .spark { display: none; }
 .badge circle { fill: var(--good); stroke: #fff; stroke-width: 3; }
+/* the moment a puzzle falls: the tick stamps on and two rings open out of it */
+.badge .halo { fill: none; stroke: var(--good); stroke-width: 5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hot.just .badge { animation: tick-stamp 540ms cubic-bezier(.2, 1.6, .4, 1) both; transform-box: fill-box; transform-origin: center; }
+.hot.just .badge .halo { animation: halo 900ms ease-out both; }
+.hot.just .badge .halo.two { animation-delay: 160ms; }
+@keyframes tick-stamp { 0% { transform: scale(2.4); opacity: 0; } 55% { transform: scale(0.88); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes halo { 0% { transform: scale(0.5); opacity: 0.85; } 100% { transform: scale(5.5); opacity: 0; } }
 .badge path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .door.ready .spark path { fill: #6fffb8; animation-duration: 0.9s; }
 @keyframes twinkle { 0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }

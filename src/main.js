@@ -35,6 +35,9 @@ let draft = null;
 let feedback = null;       // { kind: "wrong"|"close", text }
 let tiles = null;          // door lock: { pool: [{ch, used}], slots: [index] }
 let lastWholeSecond = null;
+let pendingLetter = null;  // a letter just won, waiting to fly to its slot
+
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ----------------------------------------------------------------- helpers */
 
@@ -62,12 +65,60 @@ function openModal(html, kind) {
 
 function closeModal() {
   camera.release();
+  if (pendingLetter) {
+    const from = $("sheet").querySelector(".reward-tile")?.getBoundingClientRect();
+    const won = pendingLetter;
+    pendingLetter = null;
+    requestAnimationFrame(() => {
+      markSolved(won.quest);
+      flyLetter(won, from);
+    });
+  }
   $("modal").hidden = true;
   $("sheet").innerHTML = "";
   quest = null;
   draft = null;
   feedback = null;
   tiles = null;
+}
+
+/** Light up the object that was just solved: the tick stamps on, rings open. */
+function markSolved(id) {
+  const node = $("stage").querySelector(`.hot[data-quest="${id}"]`);
+  if (!node) return;
+  node.classList.remove("just");
+  void node.getBoundingClientRect();
+  node.classList.add("just");
+  setTimeout(() => node.classList.remove("just"), 1200);
+}
+
+/**
+ * A letter is won on a card and belongs in the lock. It travels there: a tile
+ * leaves the card, arcs across the page and lands in its slot, which takes it.
+ */
+function flyLetter({ ch, slot }, from) {
+  const target = $("letters").querySelector(`[data-slot="${slot}"]`);
+  if (!target) return;
+  const land = () => {
+    target.classList.remove("just");
+    void target.getBoundingClientRect();
+    target.classList.add("just");
+    setTimeout(() => target.classList.remove("just"), 900);
+  };
+  const to = target.getBoundingClientRect();
+  if (!from || REDUCED) { land(); return; }
+  const el = document.createElement("div");
+  el.className = "flyer";
+  el.textContent = ch;
+  document.body.append(el);
+  const mx = (from.left + to.left) / 2 + 60;
+  const my = Math.min(from.top, to.top) - 90;
+  const anim = el.animate([
+    { transform: `translate(${from.left}px, ${from.top}px) scale(1.6)`, opacity: 1 },
+    { transform: `translate(${mx}px, ${my}px) scale(1.2)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${to.left}px, ${to.top}px) scale(1)`, opacity: 1 },
+  ], { duration: 620, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
+  anim.onfinish = () => { el.remove(); land(); };
 }
 
 function stars(n) {
@@ -185,7 +236,7 @@ function renderRoom() {
   const slots = city.final.word.length;
   $("letters").innerHTML = Array.from({ length: slots }, (_, i) => {
     const ch = run.letters[i];
-    return `<span class="letter${ch ? " got" : ""}">${ch ?? ""}</span>`;
+    return `<span class="letter${ch ? " got" : ""}" data-slot="${i}">${ch ?? ""}</span>`;
   }).join("");
   const readyNow = doorReady(run, city);
   $("door-btn").classList.toggle("ready", readyNow);
@@ -315,6 +366,8 @@ function submitQuest() {
     audio.right();
     const solvedQuest = quest;
     renderRoom();
+    // the tick and the letter are held back until the card is out of the way
+    pendingLetter = { ch: solvedQuest.reward, slot: run.letters.length - 1, quest: solvedQuest.id };
     openModal(solvedCard(solvedQuest, true), "solved");
     quest = null;
     if (doorReady(run, city)) setTimeout(() => toast("Đủ chữ rồi, hãy ra mở cửa"), 600);
