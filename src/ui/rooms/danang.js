@@ -2,7 +2,7 @@
 // golden Dragon Bridge arches over the water (and breathes fire when you escape),
 // with the Sơn Trà ridge and city lights beyond.
 
-import { door, glow, hot, plant, scene, stars } from "./kit.js";
+import { door, glow, hot, plant, roomLight, scene, stars } from "./kit.js";
 
 const P = "dn";
 const SANS = "Segoe UI, system-ui, sans-serif";
@@ -217,7 +217,8 @@ export default function danangRoom() {
       <rect width="1600" height="56" fill="#141b2c"/>
       ${Array.from({ length: 14 }, (_, i) => `<rect x="${i * 24}" y="56" width="16" height="644" fill="#2b3a5a" opacity="0.6"/>`).join("")}
       <rect y="700" width="1600" height="200" fill="url(#${P}-carpet)"/>
-      <rect x="-600" y="692" width="2800" height="10" fill="#141b2c"/>`,
+      <rect x="-600" y="692" width="2800" height="10" fill="#141b2c"/>
+      ${roomLight(P, { window: { x: 372, y: 100, w: 716, h: 530 }, warm: "#ffc98a", strength: 0.5, dark: "#070b16", speck: 0.035 })}`,
     back: `
       ${[200, 520, 1080, 1400].map((x) => `<circle cx="${x}" cy="56" r="6" fill="#fff3c9"/>${glow(P, x, 80, 70, "#ffe2a0", 0.25)}`).join("")}
       ${windowFrame}${brochure}${desk}${mountains}${plaque}${sideTable}${postcard}${frames}${hotelDoor}`,

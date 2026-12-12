@@ -1,7 +1,7 @@
 // Hà Nội — an Old Quarter attic: ochre walls, green louvred shutters open on
 // Hoàn Kiếm Lake at dusk (Turtle Tower, the red Thê Húc bridge), Bát Tràng tiles.
 
-import { books, door, glow, hot, lantern, perspectiveFloor, plant, scene } from "./kit.js";
+import { books, door, glow, hot, lantern, perspectiveFloor, plant, roomLight, scene } from "./kit.js";
 
 const P = "hn";
 
@@ -228,7 +228,8 @@ export default function hanoiRoom() {
       <rect width="1600" height="46" fill="url(#${P}-wood)"/>
       ${[160, 560, 960, 1360].map((x) => `<rect x="${x}" y="0" width="34" height="58" fill="#4f2e1a"/>`).join("")}
       ${perspectiveFloor({ top: 700, colors: ["#b5533a", "#9c4430"], lines: "#5e2516" })}
-      <rect x="-600" y="682" width="2800" height="20" fill="#5d371f"/>`,
+      <rect x="-600" y="682" width="2800" height="20" fill="#5d371f"/>
+      ${roomLight(P, { window: { x: 440, y: 170, w: 340, h: 372 }, warm: "#ffd9a8", strength: 0.6, dark: "#2a1206" })}`,
     back: `${windowFrame}${lamp}${clock}${scroll}${shelf}${turtle}${exitDoor}`,
     mid: `${table}${steles}${menu}`,
     front: `

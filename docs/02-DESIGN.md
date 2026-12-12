@@ -71,6 +71,14 @@ Each room is one SVG in a 1600 × 900 box, built from strings:
   `door-light` behind it, and a `celebrate` layer for the city's escape scene.
 - **Unique ids:** all gradient and filter ids carry the room's prefix (`hn-`, `dn-`, `sg-`), so
   they never clash with each other or with the map.
+- **The light pass:** `roomLight(prefix, opts)` draws over the wall and floor but under the
+  furniture. A room is a box with one opening, so its light has a direction: it pours in at the
+  window, washes the wall around it as a wide elliptical pool, lies on the floor as a spill that
+  widens toward the camera, sinks into the left and right corners and under the ceiling, and
+  leaves a contact shadow along the line where the wall meets the floor. A seeded speckle
+  pattern over the top gives the plaster its grain. Every room passes its own window rectangle,
+  light colour and strength: dusk ochre in Hà Nội, cold night with warm lamps in Đà Nẵng, hard
+  sunset orange in Sài Gòn.
 - **Animation:** CSS animates the ambient details: twinkling stars, the ceiling fan, coffee
   steam, river ripples and a blinking aviation light.
 

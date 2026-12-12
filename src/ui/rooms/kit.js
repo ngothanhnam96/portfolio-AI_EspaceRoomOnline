@@ -76,6 +76,70 @@ export function glow(p, x, y, r, color, opacity = 0.5) {
   return `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${opacity}" filter="url(#${p}-soft)"/>`;
 }
 
+/**
+ * The light pass for a room. A room is a box with one opening, so the light has
+ * a direction: it pours in at the window, washes the wall around it, lies on the
+ * floor as a spill, and dies in the corners. Everything here is drawn over the
+ * wall and floor but under the furniture, and it carries no interaction.
+ *
+ * @param {string} p   room prefix
+ * @param {object} o
+ *   window   {x, y, w, h} the opening the light comes through
+ *   warm     the colour of that light
+ *   strength 0–1, how much of it there is
+ *   floorTop where the wall meets the floor
+ *   dark     the colour the corners sink to
+ *   speck    plaster grain, 0 to switch it off
+ */
+export function roomLight(p, { window: win, warm = "#ffe6b0", strength = 0.55, floorTop = 700, dark = "#120b06", shade = 1, speck = 0.05 } = {}) {
+  const id = `${p}-lt`;
+  const cx = win ? win.x + win.w / 2 : VIEW.w / 2;
+  const cy = win ? win.y + win.h * 0.55 : 320;
+  const spread = 1.75;
+  const x0 = win ? win.x : VIEW.w * 0.3;
+  const x1 = win ? win.x + win.w : VIEW.w * 0.7;
+  const bx0 = cx + (x0 - cx) * spread;
+  const bx1 = cx + (x1 - cx) * spread;
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const grain = Array.from({ length: 70 }, () => `<circle cx="${(rand() * 120).toFixed(1)}" cy="${(rand() * 120).toFixed(1)}" r="${(0.6 + rand() * 1.5).toFixed(2)}" fill="${rand() < 0.5 ? "#fff" : "#000"}"/>`).join("");
+  return `<defs>
+    <radialGradient id="${id}-pool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${warm}" stop-opacity="${(0.5 * strength).toFixed(3)}"/>
+      <stop offset="0.55" stop-color="${warm}" stop-opacity="${(0.17 * strength).toFixed(3)}"/>
+      <stop offset="1" stop-color="${warm}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="${id}-spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${warm}" stop-opacity="${(0.4 * strength).toFixed(3)}"/>
+      <stop offset="1" stop-color="${warm}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-contact" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${dark}" stop-opacity="${(0.55 * shade).toFixed(3)}"/>
+      <stop offset="1" stop-color="${dark}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${dark}" stop-opacity="${(0.5 * shade).toFixed(3)}"/>
+      <stop offset="1" stop-color="${dark}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-right" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="${dark}" stop-opacity="${(0.5 * shade).toFixed(3)}"/>
+      <stop offset="1" stop-color="${dark}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${dark}" stop-opacity="${(0.45 * shade).toFixed(3)}"/>
+      <stop offset="1" stop-color="${dark}" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="${id}-speck" width="120" height="120" patternUnits="userSpaceOnUse">${grain}</pattern>
+  </defs>
+  <path d="M${x0.toFixed(0)} ${floorTop} L${x1.toFixed(0)} ${floorTop} L${bx1.toFixed(0)} ${VIEW.h} L${bx0.toFixed(0)} ${VIEW.h} Z" fill="url(#${id}-spill)" filter="url(#${p}-blur2)"/>
+  <ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${(VIEW.w * 0.52).toFixed(0)}" ry="${(VIEW.h * 0.62).toFixed(0)}" fill="url(#${id}-pool)"/>
+  <rect y="${floorTop}" width="${VIEW.w}" height="120" fill="url(#${id}-contact)"/>
+  <rect width="${(VIEW.w * 0.34).toFixed(0)}" height="${VIEW.h}" fill="url(#${id}-left)"/>
+  <rect x="${(VIEW.w * 0.66).toFixed(0)}" width="${(VIEW.w * 0.34).toFixed(0)}" height="${VIEW.h}" fill="url(#${id}-right)"/>
+  <rect width="${VIEW.w}" height="${(VIEW.h * 0.3).toFixed(0)}" fill="url(#${id}-top)"/>
+  ${speck ? `<rect width="${VIEW.w}" height="${VIEW.h}" fill="url(#${id}-speck)" opacity="${speck}"/>` : ""}`;
+}
+
 /** Floor tiles in simple perspective, receding to a vanishing point. */
 export function perspectiveFloor({ top = 700, colors = ["#a5462f", "#8f3b27"], lines = "#5e2516", rows = 5, cols = 16 }) {
   const out = [];

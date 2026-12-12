@@ -2,7 +2,7 @@
 // balcony over the sunset skyline (Landmark 81, Bitexco, the Saigon River),
 // a red plastic stool, and a folding iron gate (cửa xếp) as the way out.
 
-import { door, glow, hot, plant, scene } from "./kit.js";
+import { door, glow, hot, plant, roomLight, scene } from "./kit.js";
 
 const P = "sg";
 const SANS = "Segoe UI, system-ui, sans-serif";
@@ -243,7 +243,8 @@ export default function hcmRoom() {
       <rect y="514" width="1600" height="8" fill="#f4efe2"/>
       <rect y="700" width="1600" height="200" fill="url(#${P}-tile)"/>
       <rect y="700" width="1600" height="200" fill="url(#${P}-floorfade)"/>
-      <rect x="-600" y="692" width="2800" height="10" fill="#4f8a7d"/>`,
+      <rect x="-600" y="692" width="2800" height="10" fill="#4f8a7d"/>
+      ${roomLight(P, { window: { x: 520, y: 130, w: 500, h: 490 }, warm: "#ffc47e", strength: 0.85, dark: "#0d2a24", shade: 1.35, speck: 0.04 })}`,
     back: `${glow(P, 770, 380, 260, "#ffb37a", 0.35)}${balcony}${binoculars}${fan}${map}${cabinet}${radio}${corkboard}${cart}${gate}`,
     mid: `${table}${coffee}`,
     front: `${stool}${plant(60, 960, 1.25, { pot: "#c8553d", leaf: "#2f7a4a", vein: "#57a86b" })}`,
