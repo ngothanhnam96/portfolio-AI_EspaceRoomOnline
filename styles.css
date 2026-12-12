@@ -555,6 +555,14 @@ body:not([data-screen="home"]) .home { display: none !important; }
 .tally { display: grid; grid-template-columns: 1fr auto; gap: 8px 18px; text-align: left; max-width: 360px; margin: 16px auto 0; }
 .tally dt { color: var(--muted); }
 .tally dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+/* the tally arrives row by row under the stars */
+.tally dt, .tally dd { animation: row-rise 420ms cubic-bezier(.2, 1, .36, 1) both; animation-delay: calc(260ms + var(--i, 0) * 90ms); }
+@keyframes row-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.badge-new { animation: stamp-in 520ms cubic-bezier(.2, 1.6, .4, 1) both; animation-delay: 900ms; display: inline-block; }
+@keyframes stamp-in { 0% { transform: scale(2.2) rotate(-8deg); opacity: 0; } 60% { transform: scale(0.92) rotate(0deg); opacity: 1; } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tally dt, .tally dd, .badge-new, .result .result-stars span.on { animation: none; }
+}
 .badge-new { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--good); color: #062b1a; font-size: 0.72rem; }
 
 .toast {

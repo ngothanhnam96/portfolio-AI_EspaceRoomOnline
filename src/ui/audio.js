@@ -68,6 +68,8 @@ export function createAudio() {
       noise(1.1, 0.18, 380);
       [392, 494, 587, 784, 988].forEach((f, i) => tone(f, { type: "triangle", time: 0.4, gain: 0.14, delay: 0.5 + i * 0.12 }));
     },
+    /** One star landing on the result card; each is a step higher. */
+    star(n = 0) { tone(659 * 2 ** (n / 12), { type: "triangle", time: 0.3, gain: 0.14 }); tone(988 * 2 ** (n / 12), { type: "sine", time: 0.36, gain: 0.08, delay: 0.04 }); },
     lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, { type: "sawtooth", time: 0.35, gain: 0.1, delay: i * 0.16 })); },
   };
 }

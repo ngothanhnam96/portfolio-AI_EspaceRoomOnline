@@ -100,6 +100,17 @@ Solving a puzzle is the beat the whole game is built on, so it is not over when 
   which flares and settles around it.
 - Reduced motion drops the flight and the rings; the tick and the letter simply appear.
 
+## The result card
+
+The card at the end of a run is the one screen the player reads twice, so it counts itself up
+rather than arriving finished.
+
+- The stars land one at a time, each with a chime a step higher than the last.
+- The rows of the tally rise from below, 90 ms apart, under the stars.
+- Every number rolls to its value over ~760 ms; the clock counts up from 00:00 in `mm:ss`.
+- A new record stamps itself in after the time has finished counting.
+- Reduced motion shows the finished card and plays no chimes.
+
 ## 2.5D depth
 
 `scene()` in `rooms/kit.js` turns a room's parts into four layers inside a 1600 × 900 box with

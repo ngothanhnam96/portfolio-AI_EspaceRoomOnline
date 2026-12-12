@@ -530,11 +530,11 @@ function showResult(escaped, result, newBest) {
       ${escaped ? `<div class="result-stars">${stars(result.stars)}</div>` : `<div class="big-icon">${icon("hourglass", 40)}</div>`}
       <p class="story">${escaped ? esc(city.outro) : `Bạn đã giải ${result.solved}/${result.total} câu đố. Cánh cửa vẫn đóng im lìm… Thử lại nhé.`}</p>
       <dl class="tally">
-        <dt>Thời gian</dt><dd>${clock(result.seconds)}${newBest ? ' <span class="badge-new">Kỷ lục mới</span>' : ""}</dd>
-        <dt>Câu đố đã giải</dt><dd>${result.solved}/${result.total}</dd>
-        <dt>Gợi ý đã dùng</dt><dd>${result.hints}</dd>
-        <dt>Lần trả lời sai</dt><dd>${result.wrong}</dd>
-        <dt>Thời gian bị phạt</dt><dd>+${Math.round(result.penalty)}s</dd>
+        <dt style="--i:0">Thời gian</dt><dd style="--i:0"><b data-count="${result.seconds}" data-fmt="clock">${clock(0)}</b>${newBest ? ' <span class="badge-new">Kỷ lục mới</span>' : ""}</dd>
+        <dt style="--i:1">Câu đố đã giải</dt><dd style="--i:1"><b data-count="${result.solved}">0</b>/${result.total}</dd>
+        <dt style="--i:2">Gợi ý đã dùng</dt><dd style="--i:2"><b data-count="${result.hints}">0</b></dd>
+        <dt style="--i:3">Lần trả lời sai</dt><dd style="--i:3"><b data-count="${result.wrong}">0</b></dd>
+        <dt style="--i:4">Thời gian bị phạt</dt><dd style="--i:4">+<b data-count="${Math.round(result.penalty)}">0</b>s</dd>
       </dl>
       <div class="row">
         <button class="btn" data-restart>${labelled("restart", "Chơi lại")}</button>
@@ -542,6 +542,33 @@ function showResult(escaped, result, newBest) {
         <button class="btn ${escaped ? "ghost" : "primary"}" data-home>${labelled("map", "Bản đồ")}</button>
       </div>
     </div>`, "result");
+  settleResult($("sheet"), escaped ? result.stars : 0);
+}
+
+/**
+ * The card counts itself up: the stars land one at a time with a chime, the rows
+ * of the tally arrive from below, and every number rolls to its value.
+ */
+function settleResult(root, starCount) {
+  if (!REDUCED) {
+    for (let i = 0; i < starCount; i += 1) setTimeout(() => audio.star(i * 3), 120 + i * 150);
+  }
+  for (const el of root.querySelectorAll("[data-count]")) {
+    const to = Number(el.dataset.count);
+    const fmt = el.dataset.fmt === "clock" ? clock : (n) => String(n);
+    if (!Number.isFinite(to)) continue;
+    if (REDUCED || to === 0) { el.textContent = fmt(to); continue; }
+    const delay = 320 + Number(el.closest("dd")?.style.getPropertyValue("--i") || 0) * 90;
+    const ms = 760;
+    let t0 = null;
+    const step = (t) => {
+      if (t0 === null) t0 = t;
+      const k = Math.min(1, (t - t0) / ms);
+      el.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    setTimeout(() => requestAnimationFrame(step), delay);
+  }
 }
 
 function burstConfetti() {
