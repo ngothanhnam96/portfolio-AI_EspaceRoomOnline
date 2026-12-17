@@ -1,4 +1,18 @@
-# 🗝️ Mật Thất Ba Miền — Escape Room
+<p align="center">
+  <img src="docs/banner.svg" alt="Mật Thất Ba Miền" width="100%">
+</p>
+
+<p align="center">
+  <b>An illustrated escape-room quiz in three Vietnamese cities. Every sparkling object hides a puzzle.</b>
+</p>
+
+<p align="center">
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-3f9a2f?style=flat-square"> <img alt="tests" src="https://img.shields.io/badge/tests-61%20passing-3f9a2f?style=flat-square"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f6c445?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/screens/play1.png" alt="Inside the Hà Nội room" width="88%">
+</p>
 
 An illustrated escape-room quiz game for the browser, set in three Vietnamese cities. You are
 locked in a room. Every object that sparkles hides a puzzle about the city, and every solved
@@ -18,6 +32,18 @@ object are drawn in SVG from code, and the sound is synthesised with WebAudio.
 The camera turns toward the mouse or the phone's tilt, so near furniture slides across the wall
 and the window view lags behind. It glides into the room when you enter and dollies toward an
 object before its puzzle opens. When you escape, the door swings open on its hinge.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screens/title.png" alt="Choose a city"><br><b>Choose a city</b><br><sub>Hà Nội, Đà Nẵng and TP. Hồ Chí Minh.</sub></td>
+    <td width="50%"><img src="docs/screens/play1.png" alt="The room"><br><b>The room</b><br><sub>Tap what sparkles.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screens/play2.png" alt="A puzzle"><br><b>A puzzle</b><br><sub>Order the clues to open the next step.</sub></td>
+  </tr>
+</table>
 
 ## The rooms
 
